@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rithish Graphics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:20px;
+width:350px;
+color:white;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.primary{background:white;color:#333;}
+.google{background:#db4437;color:white;}
+.logout{background:#ff4d4d;color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="authSection">
+<h2>Rithish Graphics 🎨</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button class="primary" id="signup">Sign Up</button>
+<button class="primary" id="login">Login</button>
+
+<hr style="margin:15px 0;">
+
+<button class="google" id="googleLogin">Login with Google</button>
+</div>
+
+<div class="card" id="dashboardSection" style="display:none;">
+<h2>Welcome 🎉</h2>
+<p id="userInfo"></p>
+<button class="logout" id="logout">Logout</button>
+</div>
+
+<script type="module">
+
+// 🔥 Firebase Imports
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithPopup,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+// 🔥 Your Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyDgUr2vUK1U-7oZERawGbh1smck9oqcz_M",
+  authDomain: "rithish-graphics.firebaseapp.com",
+  projectId: "rithish-graphics",
+  storageBucket: "rithish-graphics.firebasestorage.app",
+  messagingSenderId: "729458010009",
+  appId: "1:729458010009:web:f96eaf42d5922c15039508",
+  measurementId: "G-6YJE7H2LCY"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const auth = getAuth(app);
+
+// UI Elements
+const authSection = document.getElementById("authSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const userInfo = document.getElementById("userInfo");
+
+// Auth State
+onAuthStateChanged(auth, user => {
+if(user){
+authSection.style.display="none";
+dashboardSection.style.display="block";
+userInfo.innerText = user.email;
+}else{
+authSection.style.display="block";
+dashboardSection.style.display="none";
+}
+});
+
+// Signup
+signup.onclick = () => {
+createUserWithEmailAndPassword(auth,email.value,password.value)
+.catch(err=>alert(err.message));
+};
+
+// Login
+login.onclick = () => {
+signInWithEmailAndPassword(auth,email.value,password.value)
+.catch(err=>alert(err.message));
+};
+
+// Google Login
+googleLogin.onclick = () => {
+const provider = new GoogleAuthProvider();
+signInWithPopup(auth,provider)
+.catch(err=>alert(err.message));
+};
+
+// Logout
+logout.onclick = () => {
+signOut(auth);
+};
+
+</script>
+
+</body>
+</html>
